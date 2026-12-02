@@ -1,0 +1,20 @@
+{
+  "name": "storefinal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Asistente de tienda STOREFINAL para el trabajo final de SENATI",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.0",
+    "openai": "^7.68.0"
+  }
+}

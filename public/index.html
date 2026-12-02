@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1b30">
+  <title>STOREFINAL | Asistente de tienda</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script src="/js/app.js" type="module"></script>
+</head>
+<body>
+  <!-- Menú de bienvenida y control para iniciar una conversación. -->
+  <aside class="barra" aria-label="Menú lateral">
+    <div class="marca">
+      <span class="marca-icono" aria-hidden="true">S</span>
+      <span>STORE<span>FINAL</span><small>TIENDA DE INFORMÁTICA</small></span>
+    </div>
+    <div class="saludo-barra">
+      <h2>Hola</h2>
+    </div>
+    <button class="nuevo" id="nuevo" type="button"><span aria-hidden="true">＋</span> Nueva conversación</button>
+    <div class="pie-barra"><span class="punto" aria-hidden="true"></span> Asistente de compras</div>
+  </aside>
+
+  <main class="principal">
+    <header class="cabecera">
+      <span class="icono-chat" aria-hidden="true"><i></i></span>
+      <div><h1>Asistente de tienda</h1><p>Catálogo, fichas técnicas y compras</p></div>
+    </header>
+
+    <!-- Muestra el saludo al inicio y los mensajes durante la conversación. -->
+    <div class="conversacion" id="conversacion">
+      <div class="interior">
+        <section class="inicio" id="inicio" aria-labelledby="bienvenida">
+          <h2 id="bienvenida">Hola</h2>
+        </section>
+        <div class="mensajes" id="mensajes" role="log" aria-label="Conversación" aria-relevant="additions"></div>
+        <p id="estado" class="estado" role="status" hidden>Consultando la tienda…</p>
+      </div>
+    </div>
+
+    <!-- Envía al chat el texto que se escribe en el campo. -->
+    <footer class="pie">
+      <form id="formulario">
+        <label class="sr-only" for="mensaje">Mensaje</label>
+        <input id="mensaje" name="mensaje" placeholder="Escribe tu consulta…" autocomplete="off" maxlength="500" required>
+        <button id="enviar" type="submit">Enviar <span aria-hidden="true">↑</span></button>
+      </form>
+    </footer>
+  </main>
+</body>
+</html>

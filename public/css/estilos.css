@@ -1,0 +1,118 @@
+/* Tipografía y colores que se usan en toda la pantalla. */
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #14233b;
+  background: #f4f7fc;
+  --azul: #2453d8;
+  --atenuado: #52647f;
+  --borde: #dbe4f1;
+  --superficie: #fff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; display: grid; grid-template-columns: 250px minmax(0, 1fr); height: 100dvh; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .62; }
+button:focus-visible, input:focus-visible { outline: 3px solid #7195ff; outline-offset: 3px; }
+p, h1, h2, h3 { margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Barra lateral de bienvenida. */
+.barra {
+  color: #eff4ff;
+  background: #0e1b30;
+  padding: 30px 22px 23px;
+  display: flex;
+  flex-direction: column;
+}
+.marca { display: flex; gap: 11px; align-items: center; font: 800 18px "Segoe UI", system-ui, sans-serif; letter-spacing: .025em; }
+.marca > span > span { color: #92afff; }
+.marca small { display: block; margin-top: 3px; font: 700 8px "Segoe UI", sans-serif; letter-spacing: .13em; color: #a7b8d5; }
+.marca-icono {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  background: #315fe8;
+  color: white;
+  font-size: 24px;
+}
+.saludo-barra { border-top: 1px solid #28364d; margin-top: 36px; padding: 27px 3px 20px; }
+.saludo-barra h2 { font: 800 26px "Segoe UI", sans-serif; }
+.pie-barra { font-size: 13px; color: #afbed8; margin-top: 5px; }
+.nuevo { background: #192c4c; color: #ecf2ff; border: 1px solid #33527f; border-radius: 10px; padding: 11px 9px; text-align: left; font-size: 13px; font-weight: 700; }
+.nuevo:hover:not(:disabled) { background: #233e68; }
+.nuevo span { margin-right: 6px; color: #a8bcff; }
+.pie-barra { margin-top: auto; padding-top: 18px; border-top: 1px solid #28364d; display: flex; align-items: center; gap: 8px; }
+.punto { background: #83a5ff; border-radius: 50%; width: 7px; height: 7px; }
+
+/* Cabecera, conversación desplazable y formulario. */
+.principal { min-height: 0; min-width: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.cabecera { display: flex; align-items: center; gap: 13px; padding: 18px 30px; background: var(--superficie); border-bottom: 1px solid var(--borde); }
+.cabecera h1 { font: 800 16px "Segoe UI", sans-serif; }
+.cabecera p { color: var(--atenuado); margin-top: 3px; font-size: 13px; }
+.icono-chat { position: relative; width: 37px; height: 37px; border-radius: 11px; background: #e9efff; display: grid; place-items: center; flex: 0 0 auto; }
+.icono-chat::before { content: ""; width: 19px; height: 15px; border: 2px solid currentColor; border-radius: 5px; color: var(--azul); }
+.icono-chat::after { content: ""; position: absolute; width: 5px; height: 5px; margin: 14px 11px 0 0; border-left: 2px solid var(--azul); border-bottom: 2px solid var(--azul); background: #e9efff; transform: skewY(-36deg); }
+.icono-chat i { position: absolute; width: 2px; height: 2px; background: var(--azul); box-shadow: -4px 0 var(--azul), 4px 0 var(--azul); border-radius: 50%; }
+.conversacion { overflow: auto; scrollbar-gutter: stable; background: radial-gradient(ellipse at 50% 0%, #eaf0ff, transparent 70%); }
+.interior { width: min(100%, 860px); min-height: 100%; margin: auto; padding: 26px 26px 18px; display: flex; flex-direction: column; }
+.inicio { text-align: center; margin: auto 0; padding: 16px 0 28px; }
+.inicio h2 { font: 800 clamp(25px, 4vw, 37px)/1.2 "Segoe UI", sans-serif; letter-spacing: -.035em; }
+.producto, .burbuja { border: 1px solid var(--borde); background: var(--superficie); border-radius: 13px; }
+/* Turnos del chat, tarjetas de productos y fichas técnicas. */
+.mensajes { display: flex; flex-direction: column; gap: 17px; }
+.turno { display: grid; gap: 8px; align-self: flex-start; max-width: min(100%, 680px); }
+.turno.usuario { align-self: flex-end; }
+.autor { color: var(--atenuado); font-weight: 700; font-size: 12px; padding: 0 3px; }
+.usuario .autor { text-align: right; }
+.burbuja { padding: 12px 15px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.usuario .burbuja { background: #2453d8; color: #fff; border-color: #2453d8; }
+.productos { display: grid; gap: 9px; }
+.producto { display: flex; align-items: center; gap: 13px; padding: 11px; min-width: 0; }
+.producto img { width: 82px; height: 70px; object-fit: contain; border-radius: 8px; background: #edf2fb; flex-shrink: 0; }
+.producto h3 { font: 800 16px "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+.producto p { color: var(--atenuado); font-size: 13px; margin-top: 3px; overflow-wrap: anywhere; }
+.producto .datos-precio { color: #132e70; font-weight: 700; }
+.ficha-btn { background: #eaf0ff; border: 0; color: #1942b6; border-radius: 8px; padding: 7px 10px; margin-top: 7px; font-size: 13px; font-weight: 700; }
+.ficha-btn:hover:not(:disabled) { background: #d9e5ff; }
+.ficha { margin: 0; border: 1px solid var(--borde); background: white; border-radius: 12px; padding: 6px 13px; }
+.ficha div { display: grid; grid-template-columns: minmax(70px, 1fr) 2fr; gap: 9px; padding: 6px 0; }
+.ficha div + div { border-top: 1px solid var(--borde); }
+.ficha dt { font-weight: 700; }
+.ficha dd { margin: 0; overflow-wrap: anywhere; }
+.estado { margin-top: 12px; color: var(--atenuado); font-size: 13px; }
+
+.pie { padding: 13px 26px 12px; background: #fff; border-top: 1px solid var(--borde); }
+.pie form { display: flex; gap: 9px; padding: 6px; border: 1px solid #cfd9ec; border-radius: 13px; max-width: 808px; margin: auto; }
+.pie form:focus-within { border-color: #6b8cea; }
+.pie input { flex: 1; min-width: 0; border: 0; background: transparent; color: inherit; padding: 9px; border-radius: 7px; }
+.pie input::placeholder { color: #60718c; }
+.pie input:focus-visible { outline-offset: 0; }
+.pie button { background: var(--azul); color: white; border: 0; border-radius: 9px; padding: 8px 13px; font-weight: 700; }
+.pie button:hover:not(:disabled) { background: #1942b6; }
+.pie button span { padding-left: 4px; }
+
+/* Adapta la interfaz a pantallas pequeñas. */
+@media (max-width: 860px) {
+  body { grid-template-columns: 205px minmax(0, 1fr); }
+  .barra { padding-inline: 15px; }
+}
+@media (max-width: 620px) {
+  body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .barra { flex-direction: row; align-items: center; gap: 10px; padding: 9px 12px; }
+  .marca { font-size: 13px; gap: 6px; }
+  .marca-icono { width: 28px; height: 28px; font-size: 17px; border-radius: 8px; }
+  .marca small, .pie-barra { display: none; }
+  .saludo-barra { border: 0; margin: 0; padding: 0; }
+  .saludo-barra h2 { font-size: 14px; }
+  .nuevo { font-size: 11px; margin-left: auto; padding: 6px; }
+  .nuevo span { margin-right: 2px; }
+  .cabecera { padding: 10px 14px; }
+  .interior { padding: 12px 13px; }
+  .inicio { padding: 8px 0; }
+  .pie { padding: 8px 12px; }
+}
